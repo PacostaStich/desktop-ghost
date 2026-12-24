@@ -15,7 +15,6 @@
 
 <p align="center">
   <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%2010%2F11-0ea5e9" />
-  <img alt="Extra packages" src="https://img.shields.io/badge/extra%20packages-none-38bdf8" />
   <img alt="License" src="https://img.shields.io/badge/license-MIT-22c55e" />
 </p>
 
