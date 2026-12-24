@@ -5,8 +5,12 @@
 <h1 align="center">Desktop Ghost</h1>
 
 <p align="center">
-  Plugin Antigravity per Windows per vedere lo schermo e interagire con applicazioni desktop <strong>in background</strong>,<br/>
-  senza spostare il cursore del mouse né rubare il focus della tastiera all'utente.
+  <strong>English</strong> · <a href="README.it.md">Italiano</a>
+</p>
+
+<p align="center">
+  An Antigravity plugin for Windows that lets the agent see your screen and interact with desktop apps <strong>in the background</strong>,<br/>
+  without moving your mouse cursor or stealing your keyboard focus.
 </p>
 
 <p align="center">
@@ -18,67 +22,67 @@
 
 ---
 
-## Caratteristiche principali
+## Key Features
 
-- **Zero dipendenze pip esterne**: server MCP stdio in Python puro (`ctypes` + stdlib) con worker UI Automation PowerShell integrato in Windows (`.NET System.Windows.Automation`).
-- **Cattura non invasiva**: cattura finestre specifiche in PNG tramite `PrintWindow` (`PW_RENDERFULLCONTENT`) **anche se coperte da altre finestre**, con fallback opzionale `BitBlt`.
-- **Input mirato in background** (mai `SendInput`, `SetCursorPos` o `SetForegroundWindow`):
-  - **UI Automation**: `ui_tree`, `ui_invoke`, `ui_set_text` su controlli Win32, WPF, WinForms, WinUI, Explorer, Office, app GPUI, ecc.
-  - **Win32 Window Messages (`PostMessageW`)**: `bg_click`, `bg_scroll`, `bg_type`, `bg_key` inviati direttamente all'`HWND` target.
-- **Ottimizzato per bassa latenza**:
-  - Worker PowerShell persistente (JSON line-by-line su `stdin`/`stdout`) con riavvio automatico in caso di crash e chiusura pulita (`atexit`).
-  - `CacheRequest` su UI Automation e `include_patterns` opt-in (default `false`).
-  - Encoding PNG veloce (`zlib.compress(..., level=1)`).
-  - Tool principali configurati con `eager: true` e parametro opzionale `capture_after: true` per verificare le azioni in un solo round-trip.
-- **Pulizia automatica degli screenshot**: i PNG temporanei in `%TEMP%\desktop-ghost-captures` vengono rimossi automaticamente dopo 5 minuti (`TTL=300s`), oltre i 20 file più recenti e alla chiusura del server (`atexit`).
+- **Zero external pip dependencies**: pure Python stdio MCP server (`ctypes` + stdlib) paired with a PowerShell UI Automation worker using built-in Windows `.NET System.Windows.Automation`.
+- **Non-invasive window capture**: captures specific windows to PNG via `PrintWindow` (`PW_RENDERFULLCONTENT`) **even when occluded behind other windows**, with optional `BitBlt` fallback.
+- **Targeted background input** (never calls `SendInput`, `SetCursorPos`, or `SetForegroundWindow`):
+  - **UI Automation**: `ui_tree`, `ui_invoke`, `ui_set_text` for Win32, WPF, WinForms, WinUI, Explorer, Office, GPUI apps, etc.
+  - **Win32 Window Messages (`PostMessageW`)**: `bg_click`, `bg_scroll`, `bg_type`, `bg_key` sent directly to the target `HWND`.
+- **Low-latency optimizations**:
+  - Persistent PowerShell worker (line-delimited JSON over `stdin`/`stdout`) with automatic crash restart and clean shutdown (`atexit`).
+  - UI Automation `CacheRequest` prefetching and opt-in `include_patterns` (default `false`).
+  - Fast PNG compression (`zlib.compress(..., level=1)`).
+  - Core tools configured with `eager: true` and optional `capture_after: true` to return verification screenshots in a single round-trip.
+- **Automatic screenshot cleanup**: temporary PNGs in `%TEMP%\desktop-ghost-captures` are automatically pruned after 5 minutes (`TTL=300s`), capped at 20 files, and cleaned up on server exit (`atexit`).
 
-## Benchmark (Windows 11, finestra `1936×1096`)
+## Benchmark (Windows 11, `1936×1096` window)
 
-| Operazione | Prima (spawn PS + zlib 6) | Dopo (worker persistente + CacheRequest + zlib 1) | Guadagno |
+| Operation | Before (PS spawn + zlib 6) | After (persistent worker + CacheRequest + zlib 1) | Speedup |
 | :--- | ---: | ---: | :--- |
-| `capture_window` | `112,4 ms` | `76,0 ms` | **-32,4%** |
-| `ui_tree` (chiamate successive) | `516,6 ms` | **`16,9 ms`** | **~30,6× più veloce** |
+| `capture_window` | `112.4 ms` | `76.0 ms` | **-32.4%** |
+| `ui_tree` (subsequent calls) | `516.6 ms` | **`16.9 ms`** | **~30.6× faster** |
 
-## Installazione
+## Installation
 
-Clona la repository nella cartella plugin di Antigravity:
+Clone the repository into your Antigravity plugins directory:
 
 ```powershell
 git clone https://github.com/PacostaStich/desktop-ghost.git "$env:USERPROFILE\.gemini\config\plugins\desktop-ghost"
 ```
 
-Requisiti:
+Requirements:
 - Windows 10/11
-- Python 3.x nel `PATH`
-- Windows PowerShell 5.1 (`.NET Framework` integrato)
+- Python 3.x on `PATH`
+- Windows PowerShell 5.1 (built-in `.NET Framework`)
 
-Una volta clonata, Antigravity scopre il plugin automaticamente e registra il server MCP `desktop-ghost_desktop`.
+Once cloned, Antigravity automatically discovers the plugin and registers the `desktop-ghost_desktop` MCP server.
 
-## Strumenti MCP (`desktop-ghost_desktop`)
+## MCP Tools (`desktop-ghost_desktop`)
 
-| Tool | Eager | Descrizione |
+| Tool | Eager | Description |
 | :--- | :---: | :--- |
-| `list_windows` | ✓ | Elenca le finestre top-level visibili (`hwnd`, titolo, processo, classe, coordinate) |
-| `get_active_window` |  | Legge finestra attiva e posizione corrente del cursore (sola lettura) |
-| `capture_window` | ✓ | Cattura una finestra in PNG anche se coperta (`PrintWindow`) |
-| `capture_screen` |  | Cattura lo schermo intero o una regione in PNG |
-| `ui_tree` | ✓ | Ispeziona l'albero UI Automation con `CacheRequest` (`include_patterns` opzionale) |
-| `ui_invoke` | ✓ | Esegue Invoke/Toggle/Select/Expand via UIA (`capture_after` opzionale) |
-| `ui_set_text` |  | Imposta il testo via UIA `ValuePattern` (`capture_after` opzionale) |
-| `bg_click` | ✓ | Click sinistro/destro/centrale o doppio click via `PostMessageW` (`capture_after` opzionale) |
-| `bg_scroll` |  | Scroll verticale (`WM_MOUSEWHEEL`) via `PostMessageW` |
-| `bg_type` |  | Testo Unicode (`WM_CHAR`) via `PostMessageW` |
-| `bg_key` | ✓ | Tasto singolo (`enter`, `tab`, `esc`, frecce, `f1`–`f12`, ecc.) via `PostMessageW` (`capture_after` opzionale) |
+| `list_windows` | ✓ | List visible top-level windows (`hwnd`, title, process, class, bounds) |
+| `get_active_window` |  | Read-only snapshot of the active window and physical cursor position |
+| `capture_window` | ✓ | Capture a window to PNG even when covered (`PrintWindow`) |
+| `capture_screen` |  | Capture the full virtual screen or a region to PNG |
+| `ui_tree` | ✓ | Inspect the UI Automation tree with `CacheRequest` (optional `include_patterns`) |
+| `ui_invoke` | ✓ | Invoke/Toggle/Select/Expand via UIA (optional `capture_after`) |
+| `ui_set_text` |  | Set text via UIA `ValuePattern` (optional `capture_after`) |
+| `bg_click` | ✓ | Left/right/middle click or double-click via `PostMessageW` (optional `capture_after`) |
+| `bg_scroll` |  | Vertical scroll (`WM_MOUSEWHEEL`) via `PostMessageW` |
+| `bg_type` |  | Unicode text (`WM_CHAR`) via `PostMessageW` |
+| `bg_key` | ✓ | Single key (`enter`, `tab`, `esc`, arrows, `f1`–`f12`, etc.) via `PostMessageW` (optional `capture_after`) |
 
-## Limiti reali su Windows
+## Known Windows Limitations
 
-Su una singola sessione desktop interattiva (`WinSta0\Default`), Windows permette **un solo cursore fisico e un solo focus di tastiera**.
+On a single interactive Windows desktop session (`WinSta0\Default`), there is **only one physical mouse cursor and one keyboard focus**.
 
-- Questo plugin **non crea un secondo cursore fisico del sistema operativo**: agisce in background tramite UI Automation e messaggi Win32 mirati.
-- Alcune app GPU/DirectX (giochi) o viste Chromium/Electron restrittive possono ignorare `PostMessageW` senza focus.
-- Per applicazioni web è consigliato usare gli strumenti browser integrati (o Chrome DevTools).
-- Per isolamento totale al 100% con cursore e tastiera separati su qualsiasi app serve una sessione isolata (es. Windows Sandbox o una VM).
+- This plugin **does not create a second OS-level physical cursor**: it operates in the background via UI Automation and targeted Win32 window messages.
+- Some GPU/DirectX apps (games) or strict Chromium/Electron views may ignore `PostMessageW` without focus.
+- For web applications, prefer the built-in browser tools (or Chrome DevTools).
+- For 100% OS-level isolation with an independent cursor and keyboard for every app, use a separate session such as Windows Sandbox or a VM.
 
-## Licenza
+## License
 
-Distribuito sotto licenza [MIT](LICENSE).
+Licensed under the [MIT License](LICENSE).
