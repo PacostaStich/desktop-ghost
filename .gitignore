@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.tmp
+*.log
+desktop-ghost-captures/
+.DS_Store
+Thumbs.db
+desktop.ini

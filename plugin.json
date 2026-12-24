@@ -1,0 +1,21 @@
+{
+  "name": "desktop-ghost",
+  "displayName": "Desktop Ghost",
+  "version": "1.0.0",
+  "description": "Non-invasive background desktop control for Windows: capture windows (even occluded) and send targeted input via UI Automation and PostMessageW without stealing the user's mouse or keyboard.",
+  "author": {
+    "name": "PacostaStich",
+    "url": "https://github.com/PacostaStich"
+  },
+  "homepage": "https://github.com/PacostaStich/desktop-ghost",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PacostaStich/desktop-ghost"
+  },
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Elenca le finestre aperte e cattura uno screenshot della finestra target senza rubarmi il focus",
+    "Ispeziona l'albero UI Automation di una finestra e premi un pulsante in background",
+    "Scrivi del testo in un campo di un'applicazione desktop mentre continuo a lavorare"
+  ]
+}

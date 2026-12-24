@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "desktop": {
+      "command": "python",
+      "args": [
+        "${PLUGIN_ROOT}/server/desktop_ghost_mcp.py"
+      ],
+      "tools": {
+        "list_windows": { "eager": true },
+        "capture_window": { "eager": true },
+        "ui_tree": { "eager": true },
+        "ui_invoke": { "eager": true },
+        "bg_click": { "eager": true },
+        "bg_key": { "eager": true }
+      }
+    }
+  }
+}
