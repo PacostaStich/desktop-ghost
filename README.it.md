@@ -54,6 +54,22 @@ In un test su Windows 11 con una finestra grande (`1936×1096`), le ottimizzazio
 | Cattura di una finestra | `112 ms` | `76 ms` | **~32% più veloce** |
 | Lettura di pulsanti e campi (dopo l'avvio) | `517 ms` | **`17 ms`** | **~30× più veloce** |
 
+## Avviso importante di sicurezza
+
+> [!WARNING]
+> **Leggi prima di installare.** Desktop Ghost permette a un assistente AI di vedere il tuo schermo e usare le tue app desktop con gli **stessi permessi del tuo utente Windows**.
+>
+> Questo significa che l'AI può potenzialmente:
+> - **Vedere informazioni sensibili** negli screenshot (anche da finestre coperte da altre app), come **password, gestori di password, app della banca, dati di carte, chat private, email e documenti riservati**.
+> - **Cliccare, scrivere e premere tasti nelle tue app**, incluse azioni che non si possono annullare come confermare pagamenti, inviare messaggi, eliminare file o cambiare impostazioni.
+>
+> **Come proteggerti:**
+> - **Chiudi le app sensibili** (banca, gestore password, email, documenti privati) prima di far usare il desktop all'AI.
+> - **Non lasciarlo lavorare senza supervisione** e controlla sempre quali azioni vuole fare prima di confermarle.
+> - **Non scrivere password o codici segreti** nelle richieste e non tenerli visibili in finestre aperte.
+> - Per una separazione più sicura, usa le app da automatizzare dentro **Windows Sandbox** o una **macchina virtuale** senza account personali né password salvate.
+> - Per segnalare un problema di sicurezza, vedi [SECURITY.md](SECURITY.md).
+
 ## Installazione
 
 1. Assicurati di avere **Windows 10 o 11** e **Python 3** installato (PowerShell è già incluso in Windows).

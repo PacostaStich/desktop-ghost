@@ -53,6 +53,22 @@ In a test on Windows 11 with a large window (`1936×1096`), optimizing how Deskt
 | Capture a window | `112 ms` | `76 ms` | **~32% faster** |
 | Read window buttons & fields (after startup) | `517 ms` | **`17 ms`** | **~30× faster** |
 
+## Important Safety Warning
+
+> [!WARNING]
+> **Read this before installing.** Desktop Ghost gives an AI assistant the same ability to see your screen and use your desktop apps as **you** have with your Windows user account.
+>
+> This means the AI can potentially:
+> - **See sensitive information** in screenshots—even from windows covered by other apps—such as **passwords, password managers, banking apps, credit card details, private chats, emails, and confidential documents**.
+> - **Click, type, and send keys in your apps**, including irreversible actions like confirming payments, sending messages, deleting files, or changing settings.
+>
+> **How to stay safe:**
+> - **Close sensitive apps** (banking, password managers, email, work documents) before letting the AI use your desktop.
+> - **Never leave it unsupervised** and review what the assistant is about to do before approving sensitive actions.
+> - **Do not share passwords or secret codes** in your prompts or keep them visible in open windows.
+> - For stronger isolation, run the apps you want to automate inside **Windows Sandbox** or a **virtual machine** without personal accounts or saved passwords.
+> - To report a security issue, see [SECURITY.md](SECURITY.md).
+
 ## Installation
 
 1. Make sure you have **Windows 10 or 11** and **Python 3** installed (PowerShell is already included in Windows).
