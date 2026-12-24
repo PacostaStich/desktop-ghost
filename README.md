@@ -9,80 +9,78 @@
 </p>
 
 <p align="center">
-  An Antigravity plugin for Windows that lets the agent see your screen and interact with desktop apps <strong>in the background</strong>,<br/>
-  without moving your mouse cursor or stealing your keyboard focus.
+  Let Antigravity see and use your Windows apps <strong>in the background</strong>,<br/>
+  without moving your mouse or interrupting what you are typing.
 </p>
 
 <p align="center">
   <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%2010%2F11-0ea5e9" />
-  <img alt="Python" src="https://img.shields.io/badge/python-3.x%20(zero%20pip%20deps)-38bdf8" />
-  <img alt="MCP" src="https://img.shields.io/badge/MCP-stdio%20server-a855f7" />
+  <img alt="Extra packages" src="https://img.shields.io/badge/extra%20packages-none-38bdf8" />
   <img alt="License" src="https://img.shields.io/badge/license-MIT-22c55e" />
 </p>
 
 ---
 
-## Key Features
+## What It Does
 
-- **Zero external pip dependencies**: pure Python stdio MCP server (`ctypes` + stdlib) paired with a PowerShell UI Automation worker using built-in Windows `.NET System.Windows.Automation`.
-- **Non-invasive window capture**: captures specific windows to PNG via `PrintWindow` (`PW_RENDERFULLCONTENT`) **even when occluded behind other windows**, with optional `BitBlt` fallback.
-- **Targeted background input** (never calls `SendInput`, `SetCursorPos`, or `SetForegroundWindow`):
-  - **UI Automation**: `ui_tree`, `ui_invoke`, `ui_set_text` for Win32, WPF, WinForms, WinUI, Explorer, Office, GPUI apps, etc.
-  - **Win32 Window Messages (`PostMessageW`)**: `bg_click`, `bg_scroll`, `bg_type`, `bg_key` sent directly to the target `HWND`.
-- **Low-latency optimizations**:
-  - Persistent PowerShell worker (line-delimited JSON over `stdin`/`stdout`) with automatic crash restart and clean shutdown (`atexit`).
-  - UI Automation `CacheRequest` prefetching and opt-in `include_patterns` (default `false`).
-  - Fast PNG compression (`zlib.compress(..., level=1)`).
-  - Core tools configured with `eager: true` and optional `capture_after: true` to return verification screenshots in a single round-trip.
-- **Automatic screenshot cleanup**: temporary PNGs in `%TEMP%\desktop-ghost-captures` are automatically pruned after 5 minutes (`TTL=300s`), capped at 20 files, and cleaned up on server exit (`atexit`).
+Normally, if an AI assistant wants to click a button in a desktop app, it has to take over your mouse and keyboard. **Desktop Ghost** avoids that: it works quietly behind the scenes so you can keep working on something else at the same time.
 
-## Benchmark (Windows 11, `1936×1096` window)
+- **See any window, even if it is covered**: take a screenshot of a specific app window without bringing it to the front.
+- **Click, scroll, and type in the background**: press buttons, fill in text boxes, scroll pages, and send keyboard shortcuts directly to the target app without moving your real cursor.
+- **Fast and responsive**: stays ready in the background so reading a window's controls takes a fraction of a second instead of restarting every time. Can also take a quick confirmation screenshot right after an action.
+- **No clutter left behind**: temporary screenshots are automatically deleted after 5 minutes (at most 20 are kept at once) and cleaned up when the plugin closes.
+- **Nothing extra to install**: uses only Python and tools already built into Windows.
 
-| Operation | Before (PS spawn + zlib 6) | After (persistent worker + CacheRequest + zlib 1) | Speedup |
+## What It Can Speed Up
+
+In a test on Windows 11 with a large window (`1936×1096`), optimizing how Desktop Ghost works made common actions noticeably faster:
+
+| Action | Before | After | Improvement |
 | :--- | ---: | ---: | :--- |
-| `capture_window` | `112.4 ms` | `76.0 ms` | **-32.4%** |
-| `ui_tree` (subsequent calls) | `516.6 ms` | **`16.9 ms`** | **~30.6× faster** |
+| Capture a window | `112 ms` | `76 ms` | **~32% faster** |
+| Read window buttons & fields (after startup) | `517 ms` | **`17 ms`** | **~30× faster** |
 
 ## Installation
 
-Clone the repository into your Antigravity plugins directory:
+1. Make sure you have **Windows 10 or 11** and **Python 3** installed (PowerShell is already included in Windows).
+2. Download the plugin into your Antigravity plugins folder:
 
 ```powershell
 git clone https://github.com/PacostaStich/desktop-ghost.git "$env:USERPROFILE\.gemini\config\plugins\desktop-ghost"
 ```
 
-Requirements:
-- Windows 10/11
-- Python 3.x on `PATH`
-- Windows PowerShell 5.1 (built-in `.NET Framework`)
+Antigravity will detect it automatically—no extra setup or package installation is needed.
 
-Once cloned, Antigravity automatically discovers the plugin and registers the `desktop-ghost_desktop` MCP server.
+## Available Actions
 
-## MCP Tools (`desktop-ghost_desktop`)
+Once installed, the assistant can use these actions on your desktop apps:
 
-| Tool | Eager | Description |
-| :--- | :---: | :--- |
-| `list_windows` | ✓ | List visible top-level windows (`hwnd`, title, process, class, bounds) |
-| `get_active_window` |  | Read-only snapshot of the active window and physical cursor position |
-| `capture_window` | ✓ | Capture a window to PNG even when covered (`PrintWindow`) |
-| `capture_screen` |  | Capture the full virtual screen or a region to PNG |
-| `ui_tree` | ✓ | Inspect the UI Automation tree with `CacheRequest` (optional `include_patterns`) |
-| `ui_invoke` | ✓ | Invoke/Toggle/Select/Expand via UIA (optional `capture_after`) |
-| `ui_set_text` |  | Set text via UIA `ValuePattern` (optional `capture_after`) |
-| `bg_click` | ✓ | Left/right/middle click or double-click via `PostMessageW` (optional `capture_after`) |
-| `bg_scroll` |  | Vertical scroll (`WM_MOUSEWHEEL`) via `PostMessageW` |
-| `bg_type` |  | Unicode text (`WM_CHAR`) via `PostMessageW` |
-| `bg_key` | ✓ | Single key (`enter`, `tab`, `esc`, arrows, `f1`–`f12`, etc.) via `PostMessageW` (optional `capture_after`) |
+| Action | What it does |
+| :--- | :--- |
+| `list_windows` | Lists all open, visible windows with their title and position |
+| `get_active_window` | Checks which window is currently active and where your mouse is (read-only) |
+| `capture_window` | Takes a screenshot of one window, even if another window is on top of it |
+| `capture_screen` | Takes a screenshot of your full screen or a selected area |
+| `ui_tree` | Reads the structure of a window (buttons, menus, text fields, labels) |
+| `ui_invoke` | Clicks a button, toggles a switch, selects an item, or expands a menu |
+| `ui_set_text` | Writes text directly into a text field |
+| `bg_click` | Sends a left, right, middle, or double click to a spot inside a window |
+| `bg_scroll` | Scrolls up or down inside a window |
+| `bg_type` | Types text directly into a window |
+| `bg_key` | Presses a key such as Enter, Tab, Esc, arrows, or F1–F12 |
 
-## Known Windows Limitations
+The main actions (`ui_invoke`, `ui_set_text`, `bg_click`, `bg_key`) can optionally take a screenshot right after running so the assistant can verify the result right away.
 
-On a single interactive Windows desktop session (`WinSta0\Default`), there is **only one physical mouse cursor and one keyboard focus**.
+## What to Expect (Limits)
 
-- This plugin **does not create a second OS-level physical cursor**: it operates in the background via UI Automation and targeted Win32 window messages.
-- Some GPU/DirectX apps (games) or strict Chromium/Electron views may ignore `PostMessageW` without focus.
-- For web applications, prefer the built-in browser tools (or Chrome DevTools).
-- For 100% OS-level isolation with an independent cursor and keyboard for every app, use a separate session such as Windows Sandbox or a VM.
+Windows only has **one real mouse cursor and one keyboard focus** at a time.
+
+- Desktop Ghost **does not add a second real mouse pointer**. It sends actions directly to apps in the background using standard Windows features.
+- Most regular desktop apps work well (File Explorer, Office, Settings, standard Windows apps, and more).
+- **Some apps may not respond in the background**: video games, heavy 3D/graphics apps, and some web-style desktop apps (such as Chrome or Electron apps) may ignore background clicks or keys unless they are in front.
+- For **websites**, use the built-in browser tools instead.
+- If you ever need complete separation with an independent mouse and keyboard for every single app, run the app inside **Windows Sandbox** or a **virtual machine**.
 
 ## License
 
-Licensed under the [MIT License](LICENSE).
+MIT License — see [LICENSE](LICENSE).
