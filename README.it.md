@@ -21,6 +21,20 @@
 
 ---
 
+## Anteprima
+
+<p align="center">
+  <a href="assets/preview.mp4">
+    <img src="assets/preview-poster.jpg" alt="Anteprima video di Desktop Ghost" width="840" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="assets/preview.mp4">Guarda il video introduttivo di 30 secondi (in inglese, con audio)</a>
+</p>
+
+---
+
 ## Cosa fa
 
 Di solito, quando un assistente AI vuole premere un pulsante in un'app del computer, deve prendere il controllo del mouse e della tastiera. **Desktop Ghost** evita tutto questo: lavora in modo discreto dietro le quinte, così puoi continuare a usare il PC normalmente.

@@ -20,6 +20,20 @@
 
 ---
 
+## Preview
+
+<p align="center">
+  <a href="assets/preview.mp4">
+    <img src="assets/preview-poster.jpg" alt="Desktop Ghost intro video preview" width="840" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="assets/preview.mp4">Watch the 30-second intro video (with sound)</a>
+</p>
+
+---
+
 ## What It Does
 
 Normally, if an AI assistant wants to click a button in a desktop app, it has to take over your mouse and keyboard. **Desktop Ghost** avoids that: it works quietly behind the scenes so you can keep working on something else at the same time.
