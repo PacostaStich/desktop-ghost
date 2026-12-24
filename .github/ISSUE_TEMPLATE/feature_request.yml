@@ -1,0 +1,42 @@
+name: Feature Request
+description: Suggest a new capability or improvement for Desktop Ghost.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have an idea to make Desktop Ghost more useful? Share it below!
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What are you trying to do that is currently hard or not possible?
+      placeholder: e.g. I would like to ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: Describe how you imagine this working.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Are there any workarounds or other approaches you've tried?
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Add any examples, target apps, or screenshots that help explain the request.
+    validations:
+      required: false

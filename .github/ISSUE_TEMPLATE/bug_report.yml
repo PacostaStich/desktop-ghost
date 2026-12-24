@@ -1,0 +1,108 @@
+name: Bug Report
+description: Report something that isn't working as expected in Desktop Ghost.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug!
+        Please do **not** post security vulnerabilities here—use the **Security** tab instead.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Briefly describe the problem.
+      placeholder: e.g. Clicking a button in Notepad with `ui_invoke` returns an error or does nothing.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the steps needed to see the problem again.
+      placeholder: |
+        1. Open <app name>
+        2. Run `list_windows` to find the window
+        3. Call `<action>` with ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen instead?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: action
+    attributes:
+      label: Affected action
+      multiple: true
+      options:
+        - list_windows
+        - get_active_window
+        - capture_window
+        - capture_screen
+        - ui_tree
+        - ui_invoke
+        - ui_set_text
+        - bg_click
+        - bg_scroll
+        - bg_type
+        - bg_key
+        - Installation / startup
+        - Other
+    validations:
+      required: false
+
+  - type: input
+    id: target_app
+    attributes:
+      label: Target application
+      description: Name of the app you were interacting with (and whether it is a regular desktop app, browser/Electron app, or game).
+      placeholder: e.g. File Explorer, Notepad, Slack (Electron), etc.
+    validations:
+      required: false
+
+  - type: input
+    id: version
+    attributes:
+      label: Desktop Ghost version
+      description: Check `plugin.json` or the release/commit you are using.
+      placeholder: e.g. 1.0.0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: windows_version
+    attributes:
+      label: Windows version
+      options:
+        - Windows 11
+        - Windows 10
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: python_version
+    attributes:
+      label: Python version
+      description: Output of `python --version`.
+      placeholder: e.g. 3.12
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error message or extra context
+      description: Paste any error output, screenshots, or additional details. Avoid sharing personal or sensitive information.
+      render: text
+    validations:
+      required: false

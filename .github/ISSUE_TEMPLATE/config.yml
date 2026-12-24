@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a Security Vulnerability
+    url: https://github.com/PacostaStich/desktop-ghost/security/advisories/new
+    about: Please report security issues privately instead of opening a public issue.
+  - name: Documentation & Limits
+    url: https://github.com/PacostaStich/desktop-ghost#readme
+    about: Check installation steps, available actions, and known Windows limits.
