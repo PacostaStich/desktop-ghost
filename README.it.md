@@ -25,7 +25,7 @@
 
 <p align="center">
   <a href="assets/preview.mp4">
-    <img src="assets/preview-poster.jpg" alt="Anteprima video di Desktop Ghost" width="840" />
+    <img src="assets/preview.webp" alt="Anteprima video di Desktop Ghost" width="840" />
   </a>
 </p>
 
