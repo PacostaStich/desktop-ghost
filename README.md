@@ -40,6 +40,7 @@ Normally, if an AI assistant wants to click a button in a desktop app, it has to
 
 - **See any window, even if it is covered**: take a screenshot of a specific app window without bringing it to the front.
 - **Click, scroll, and type in the background**: press buttons, fill in text boxes, scroll pages, and send keyboard shortcuts directly to the target app without moving your real cursor.
+- **Avoids typing over you**: by default, if you are already typing in the exact same text field, the assistant pauses immediately instead of mixing its text with yours.
 - **Fast and responsive**: stays ready in the background so reading a window's controls takes a fraction of a second instead of restarting every time. Can also take a quick confirmation screenshot right after an action.
 - **No clutter left behind**: temporary screenshots are automatically deleted after 5 minutes (at most 20 are kept at once) and cleaned up when the plugin closes.
 - **Nothing extra to install**: uses only Python and tools already built into Windows.

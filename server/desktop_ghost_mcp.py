@@ -110,6 +110,20 @@ class BITMAPINFO(ctypes.Structure):
     _fields_ = [("bmiHeader", BITMAPINFOHEADER), ("bmiColors", wintypes.DWORD * 3)]
 
 
+class GUITHREADINFO(ctypes.Structure):
+    _fields_ = [
+        ("cbSize", wintypes.DWORD),
+        ("flags", wintypes.DWORD),
+        ("hwndActive", wintypes.HWND),
+        ("hwndFocus", wintypes.HWND),
+        ("hwndCapture", wintypes.HWND),
+        ("hwndMenuOwner", wintypes.HWND),
+        ("hwndMoveSize", wintypes.HWND),
+        ("hwndCaret", wintypes.HWND),
+        ("rcCaret", wintypes.RECT),
+    ]
+
+
 def _png_chunk(tag: bytes, data: bytes) -> bytes:
     crc = zlib.crc32(tag + data) & 0xFFFFFFFF
     return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", crc)
@@ -551,6 +565,7 @@ def tool_bg_click(args: dict) -> dict:
         raise ValueError(f"Unsupported button: {button}")
     down_msg, up_msg, dbl_msg, mk = mapping[button]
 
+    user_focus_conflict = _has_user_focus(target)
     user32.PostMessageW(target, down_msg, mk, lp)
     user32.PostMessageW(target, up_msg, 0, lp)
     if double:
@@ -564,6 +579,7 @@ def tool_bg_click(args: dict) -> dict:
         "button": button,
         "double": double,
         "cursor_moved": False,
+        "user_focus_conflict": user_focus_conflict,
     }, hwnd, args)
 
 
@@ -581,6 +597,25 @@ def tool_bg_scroll(args: dict) -> dict:
     return {"ok": True, "target_hwnd": target, "screen_x": pt.x, "screen_y": pt.y, "delta": delta}
 
 
+def _get_user_focus_hwnd() -> int:
+    fg = user32.GetForegroundWindow()
+    if not fg:
+        return 0
+    tid = user32.GetWindowThreadProcessId(fg, None)
+    if not tid:
+        return 0
+    info = GUITHREADINFO()
+    info.cbSize = ctypes.sizeof(GUITHREADINFO)
+    if not user32.GetGUIThreadInfo(tid, ctypes.byref(info)):
+        return 0
+    return int(info.hwndFocus or 0)
+
+
+def _has_user_focus(target: int) -> bool:
+    focus_hwnd = _get_user_focus_hwnd()
+    return bool(focus_hwnd and focus_hwnd == int(target))
+
+
 def _send_vk(target: int, vk: int) -> None:
     scan = user32.MapVirtualKeyW(vk, 0) & 0xFF
     down_lp = 1 | (scan << 16)
@@ -593,11 +628,20 @@ def tool_bg_type(args: dict) -> dict:
     hwnd = int(args["hwnd"])
     text = str(args["text"])
     use_child = bool(args.get("use_child", True))
+    respect_user_focus = bool(args.get("respect_user_focus", True))
     if "x" in args and "y" in args:
         target, _, _ = _resolve_child_target(hwnd, int(args["x"]), int(args["y"]), use_child)
     else:
         target = hwnd
-    for ch in text:
+    for idx, ch in enumerate(text):
+        if respect_user_focus and _has_user_focus(target):
+            return {
+                "ok": False,
+                "reason": "user_focus_conflict",
+                "target_hwnd": target,
+                "chars_sent": idx,
+                "remaining_text": text[idx:],
+            }
         if ch in ("\n", "\r"):
             _send_vk(target, 0x0D)
         else:
@@ -609,6 +653,7 @@ def tool_bg_key(args: dict) -> dict:
     hwnd = int(args["hwnd"])
     key_raw = str(args["key"]).strip().lower()
     use_child = bool(args.get("use_child", True))
+    respect_user_focus = bool(args.get("respect_user_focus", True))
     if "x" in args and "y" in args:
         target, _, _ = _resolve_child_target(hwnd, int(args["x"]), int(args["y"]), use_child)
     else:
@@ -620,6 +665,13 @@ def tool_bg_key(args: dict) -> dict:
         vk = user32.VkKeyScanW(ord(key_raw)) & 0xFF
     else:
         raise ValueError(f"Unknown key: {args['key']}")
+    if respect_user_focus and _has_user_focus(target):
+        return {
+            "ok": False,
+            "reason": "user_focus_conflict",
+            "target_hwnd": target,
+            "key": key_raw,
+        }
     _send_vk(target, vk)
     return _maybe_capture_after({
         "ok": True,
@@ -765,7 +817,7 @@ TOOLS = [
     ),
     (
         "bg_type",
-        "Send Unicode text via WM_CHAR directly to a target window/child without stealing keyboard focus.",
+        "Send Unicode text via WM_CHAR directly to a target window/child without stealing keyboard focus. Stops immediately if the user has keyboard focus on the exact same control when respect_user_focus is true (default).",
         {
             "type": "object",
             "required": ["hwnd", "text"],
@@ -775,13 +827,14 @@ TOOLS = [
                 "x": {"type": "integer"},
                 "y": {"type": "integer"},
                 "use_child": {"type": "boolean", "default": True},
+                "respect_user_focus": {"type": "boolean", "default": True},
             },
         },
         tool_bg_type,
     ),
     (
         "bg_key",
-        "Send a named key (enter, tab, esc, arrows, f1-f12, or single char) via PostMessageW without stealing focus.",
+        "Send a named key (enter, tab, esc, arrows, f1-f12, or single char) via PostMessageW without stealing focus. Skips sending if the user has keyboard focus on the exact same control when respect_user_focus is true (default).",
         {
             "type": "object",
             "required": ["hwnd", "key"],
@@ -791,6 +844,7 @@ TOOLS = [
                 "x": {"type": "integer"},
                 "y": {"type": "integer"},
                 "use_child": {"type": "boolean", "default": True},
+                "respect_user_focus": {"type": "boolean", "default": True},
                 "capture_after": {"type": "boolean", "default": False},
             },
         },
@@ -832,7 +886,7 @@ def main() -> None:
                 "result": {
                     "protocolVersion": params.get("protocolVersion", "2024-11-05"),
                     "capabilities": {"tools": {}},
-                    "serverInfo": {"name": "desktop-ghost", "version": "1.0.0"},
+                    "serverInfo": {"name": "desktop-ghost", "version": "1.0.1"},
                 },
             })
         elif method == "ping":

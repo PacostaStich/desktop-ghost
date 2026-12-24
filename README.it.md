@@ -41,6 +41,7 @@ Di solito, quando un assistente AI vuole premere un pulsante in un'app del compu
 
 - **Vede qualsiasi finestra, anche se è coperta**: fa uno screenshot di un'app precisa senza portarla in primo piano.
 - **Clicca, scorre e scrive in background**: preme pulsanti, riempie campi di testo, scorre le pagine e preme tasti direttamente nell'app scelta senza muovere il tuo cursore.
+- **Non scrive sopra di te**: di default, se stai già scrivendo nello stesso identico campo di testo, l'assistente si ferma subito per non mescolare il suo testo con il tuo.
 - **Veloce e reattivo**: resta pronto in background, così leggere pulsanti e campi di una finestra richiede una frazione di secondo invece di ricaricare tutto ogni volta. Può anche fare uno screenshot di conferma subito dopo un'azione.
 - **Non lascia file inutili**: gli screenshot temporanei vengono cancellati da soli dopo 5 minuti (ne tiene al massimo 20) e rimossi quando il plugin si chiude.
 - **Nulla di extra da installare**: usa solo Python e gli strumenti già inclusi in Windows.

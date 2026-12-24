@@ -1,7 +1,7 @@
 {
   "name": "desktop-ghost",
   "displayName": "Desktop Ghost",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Non-invasive background desktop control for Windows: capture windows (even occluded) and send targeted input via UI Automation and PostMessageW without stealing the user's mouse or keyboard.",
   "author": {
     "name": "PacostaStich",
