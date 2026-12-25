@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Validate PowerShell syntax
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $scripts = @(
+            'server/win_uia.ps1',
+            'tests/winforms_fixture.ps1',
+            'tests/wpf_fixture.ps1'
+          )
+          foreach ($rel in $scripts) {
+            $full = (Resolve-Path $rel).Path
+            $tokens = $null
+            $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($full, [ref]$tokens, [ref]$errors)
+            if ($errors.Count -gt 0) {
+              $msg = ($errors | ForEach-Object { "$($_.Extent.StartLineNumber): $($_.Message)" }) -join "`n"
+              throw "Syntax errors in ${rel}:`n$msg"
+            }
+            Write-Host "OK: $rel"
+          }
+
+      - name: Run unit and protocol tests
+        run: python -m unittest tests/test_unit.py tests/test_mcp_protocol.py -v
+
+      - name: Run Windows integration tests
+        run: python -m unittest tests/test_windows_integration.py -v
