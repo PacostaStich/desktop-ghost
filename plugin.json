@@ -14,8 +14,8 @@
   },
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Elenca le finestre aperte e cattura uno screenshot della finestra target senza rubarmi il focus",
-    "Ispeziona l'albero UI Automation di una finestra e premi un pulsante in background",
-    "Scrivi del testo in un campo di un'applicazione desktop mentre continuo a lavorare"
+    "List open windows and capture a screenshot of the target window without stealing my focus",
+    "Inspect a window's UI Automation tree and press a button in the background",
+    "Type text into a desktop app field while I keep working"
   ]
 }
