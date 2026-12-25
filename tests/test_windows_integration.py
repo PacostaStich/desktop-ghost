@@ -226,6 +226,8 @@ class TestWpfUiAutomation(unittest.TestCase):
     def test_ui_tree_invoke_toggle_and_set_text(self) -> None:
         tree = dgm.tool_ui_tree({"hwnd": self.hwnd, "max_depth": 4, "include_patterns": True})
         self.assertTrue(tree["ok"], tree)
+        for item in tree["items"]:
+            self.assertIsInstance(item["patterns"], list, f"patterns must always be a list: {item}")
         by_auto_id = {item["automation_id"]: item for item in tree["items"] if item["automation_id"]}
         self.assertIn("TestButton", by_auto_id)
         self.assertIn("TestCheckBox", by_auto_id)

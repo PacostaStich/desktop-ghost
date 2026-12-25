@@ -305,8 +305,16 @@ class _UIAWorker:
             except Exception:
                 try:
                     proc.terminate()
+                    proc.wait(timeout=2)
                 except Exception:
                     pass
+            finally:
+                for stream in (proc.stdin, proc.stdout, proc.stderr):
+                    if stream is not None:
+                        try:
+                            stream.close()
+                        except Exception:
+                            pass
 
     def call(self, payload: dict) -> dict:
         line = json.dumps(payload, ensure_ascii=False) + "\n"

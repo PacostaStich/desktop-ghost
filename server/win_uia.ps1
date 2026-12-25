@@ -48,7 +48,7 @@ function Get-PatternNames($el) {
       $names += ($p.ProgrammaticName -replace 'PatternIdentifiers\.Pattern$', '')
     }
   } catch {}
-  return $names
+  return ,@($names)
 }
 
 function Get-RectObj($r) {
