@@ -2,7 +2,7 @@
   "name": "desktop-ghost",
   "displayName": "Desktop Ghost",
   "version": "1.0.1",
-  "description": "Non-invasive background desktop control MCP server for Windows (works with Antigravity, Claude, Cursor, VS Code, and any MCP-compatible AI agent): capture windows even when occluded and send targeted input without stealing the user's mouse or keyboard.",
+  "description": "Non-invasive background desktop control MCP server for Windows, compatible with any MCP-compatible AI agent: capture windows even when occluded and send targeted input without stealing the user's mouse or keyboard.",
   "author": {
     "name": "PacostaStich",
     "url": "https://github.com/PacostaStich"

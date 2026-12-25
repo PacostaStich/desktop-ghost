@@ -44,7 +44,7 @@ Di solito, quando un assistente AI vuole premere un pulsante in un'app del compu
 - **Clicca, scorre e scrive in background**: preme pulsanti, riempie campi di testo, scorre le pagine e preme tasti direttamente nell'app scelta senza muovere il tuo cursore.
 - **Non scrive sopra di te**: di default, se stai già scrivendo nello stesso identico campo di testo, l'assistente si ferma subito per non mescolare il suo testo con il tuo.
 - **Veloce e reattivo**: resta pronto in background, così leggere pulsanti e campi di una finestra richiede una frazione di secondo invece di ricaricare tutto ogni volta. Può anche fare uno screenshot di conferma subito dopo un'azione.
-- **Funziona con qualsiasi agente AI compatibile con MCP**: è un server MCP standard, quindi puoi usarlo con Antigravity, Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Cline e qualsiasi altro assistente compatibile.
+- **Funziona con qualsiasi agente AI compatibile con MCP**: è un server MCP standard, quindi puoi collegarlo a qualsiasi assistente che supporta MCP.
 - **Non lascia file inutili**: gli screenshot temporanei vengono cancellati da soli dopo 5 minuti (ne tiene al massimo 20) e rimossi quando il server si chiude.
 - **Nulla di extra da installare**: usa solo Python e gli strumenti già inclusi in Windows.
 
@@ -77,7 +77,7 @@ In un test su Windows 11 con una finestra grande (`1936×1096`), le ottimizzazio
 
 Assicurati di avere **Windows 10 o 11** e **Python 3** installato (PowerShell è già incluso in Windows). Non serve installare librerie esterne.
 
-### Qualsiasi agente AI compatibile con MCP (Claude, Cursor, VS Code, Windsurf, ecc.)
+### Qualsiasi agente AI compatibile con MCP
 
 1. Scarica il repository in una cartella a tua scelta:
 
