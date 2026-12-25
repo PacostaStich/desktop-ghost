@@ -9,12 +9,13 @@
 </p>
 
 <p align="center">
-  Permetti ad Antigravity di vedere e usare le tue app Windows <strong>in background</strong>,<br/>
+  Permetti a qualsiasi agente AI compatibile con MCP di vedere e usare le tue app Windows <strong>in background</strong>,<br/>
   senza spostare il mouse e senza interrompere quello che stai scrivendo.
 </p>
 
 <p align="center">
   <img alt="Piattaforma" src="https://img.shields.io/badge/platform-Windows%2010%2F11-0ea5e9" />
+  <img alt="Compatibilità" src="https://img.shields.io/badge/compatibile%20con-qualsiasi%20agente%20MCP-8b5cf6" />
   <img alt="Pacchetti extra" src="https://img.shields.io/badge/pacchetti%20extra-nessuno-38bdf8" />
   <img alt="Licenza" src="https://img.shields.io/badge/licenza-MIT-22c55e" />
 </p>
@@ -43,7 +44,8 @@ Di solito, quando un assistente AI vuole premere un pulsante in un'app del compu
 - **Clicca, scorre e scrive in background**: preme pulsanti, riempie campi di testo, scorre le pagine e preme tasti direttamente nell'app scelta senza muovere il tuo cursore.
 - **Non scrive sopra di te**: di default, se stai già scrivendo nello stesso identico campo di testo, l'assistente si ferma subito per non mescolare il suo testo con il tuo.
 - **Veloce e reattivo**: resta pronto in background, così leggere pulsanti e campi di una finestra richiede una frazione di secondo invece di ricaricare tutto ogni volta. Può anche fare uno screenshot di conferma subito dopo un'azione.
-- **Non lascia file inutili**: gli screenshot temporanei vengono cancellati da soli dopo 5 minuti (ne tiene al massimo 20) e rimossi quando il plugin si chiude.
+- **Funziona con qualsiasi agente AI compatibile con MCP**: è un server MCP standard, quindi puoi usarlo con Antigravity, Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Cline e qualsiasi altro assistente compatibile.
+- **Non lascia file inutili**: gli screenshot temporanei vengono cancellati da soli dopo 5 minuti (ne tiene al massimo 20) e rimossi quando il server si chiude.
 - **Nulla di extra da installare**: usa solo Python e gli strumenti già inclusi in Windows.
 
 ## Quanto è veloce
@@ -73,14 +75,38 @@ In un test su Windows 11 con una finestra grande (`1936×1096`), le ottimizzazio
 
 ## Installazione
 
-1. Assicurati di avere **Windows 10 o 11** e **Python 3** installato (PowerShell è già incluso in Windows).
-2. Scarica il plugin nella cartella dei plugin di Antigravity:
+Assicurati di avere **Windows 10 o 11** e **Python 3** installato (PowerShell è già incluso in Windows). Non serve installare librerie esterne.
+
+### Qualsiasi agente AI compatibile con MCP (Claude, Cursor, VS Code, Windsurf, ecc.)
+
+1. Scarica il repository in una cartella a tua scelta:
+
+```powershell
+git clone https://github.com/PacostaStich/desktop-ghost.git
+```
+
+2. Aggiungi il server al file di configurazione MCP del tuo agente AI, sostituendo `<percorso-desktop-ghost>` con la cartella in cui l'hai scaricato:
+
+```json
+{
+  "mcpServers": {
+    "desktop-ghost": {
+      "command": "python",
+      "args": ["<percorso-desktop-ghost>/server/desktop_ghost_mcp.py"]
+    }
+  }
+}
+```
+
+### Antigravity (riconoscimento automatico)
+
+Scarica il repository direttamente nella cartella dei plugin di Antigravity:
 
 ```powershell
 git clone https://github.com/PacostaStich/desktop-ghost.git "$env:USERPROFILE\.gemini\config\plugins\desktop-ghost"
 ```
 
-Antigravity lo riconosce automaticamente: non serve installare altre librerie né fare configurazioni aggiuntive.
+Antigravity lo riconosce automaticamente, senza altre configurazioni.
 
 ## Azioni disponibili
 

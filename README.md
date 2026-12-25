@@ -9,12 +9,13 @@
 </p>
 
 <p align="center">
-  Let Antigravity see and use your Windows apps <strong>in the background</strong>,<br/>
+  Let any MCP-compatible AI agent see and use your Windows apps <strong>in the background</strong>,<br/>
   without moving your mouse or interrupting what you are typing.
 </p>
 
 <p align="center">
   <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%2010%2F11-0ea5e9" />
+  <img alt="Compatibility" src="https://img.shields.io/badge/works%20with-any%20MCP%20AI%20agent-8b5cf6" />
   <img alt="License" src="https://img.shields.io/badge/license-MIT-22c55e" />
 </p>
 
@@ -42,7 +43,8 @@ Normally, if an AI assistant wants to click a button in a desktop app, it has to
 - **Click, scroll, and type in the background**: press buttons, fill in text boxes, scroll pages, and send keyboard shortcuts directly to the target app without moving your real cursor.
 - **Avoids typing over you**: by default, if you are already typing in the exact same text field, the assistant pauses immediately instead of mixing its text with yours.
 - **Fast and responsive**: stays ready in the background so reading a window's controls takes a fraction of a second instead of restarting every time. Can also take a quick confirmation screenshot right after an action.
-- **No clutter left behind**: temporary screenshots are automatically deleted after 5 minutes (at most 20 are kept at once) and cleaned up when the plugin closes.
+- **Works with any MCP-compatible AI agent**: runs as a standard MCP server, so you can use it with Antigravity, Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Cline, and other compatible assistants.
+- **No clutter left behind**: temporary screenshots are automatically deleted after 5 minutes (at most 20 are kept at once) and cleaned up when the server closes.
 - **Nothing extra to install**: uses only Python and tools already built into Windows.
 
 ## What It Can Speed Up
@@ -72,14 +74,38 @@ In a test on Windows 11 with a large window (`1936×1096`), optimizing how Deskt
 
 ## Installation
 
-1. Make sure you have **Windows 10 or 11** and **Python 3** installed (PowerShell is already included in Windows).
-2. Download the plugin into your Antigravity plugins folder:
+Make sure you have **Windows 10 or 11** and **Python 3** installed (PowerShell is already included in Windows). No extra packages are needed.
+
+### Any MCP-compatible AI agent (Claude, Cursor, VS Code, Windsurf, etc.)
+
+1. Clone this repository anywhere on your PC:
+
+```powershell
+git clone https://github.com/PacostaStich/desktop-ghost.git
+```
+
+2. Add this server to your AI agent's MCP configuration file, replacing `<path-to-desktop-ghost>` with the folder where you cloned it:
+
+```json
+{
+  "mcpServers": {
+    "desktop-ghost": {
+      "command": "python",
+      "args": ["<path-to-desktop-ghost>/server/desktop_ghost_mcp.py"]
+    }
+  }
+}
+```
+
+### Antigravity (automatic plugin setup)
+
+Clone the repository directly into your Antigravity plugins folder:
 
 ```powershell
 git clone https://github.com/PacostaStich/desktop-ghost.git "$env:USERPROFILE\.gemini\config\plugins\desktop-ghost"
 ```
 
-Antigravity will detect it automatically—no extra setup or package installation is needed.
+Antigravity detects it automatically—no extra setup is needed.
 
 ## Available Actions
 

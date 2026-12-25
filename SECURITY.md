@@ -37,6 +37,6 @@ Desktop Ghost runs locally on Windows to inspect windows, take temporary screens
 - Temporary screenshot files not being cleaned up or being written outside the intended temporary location.
 - Unintended input or actions sent to the wrong window or process.
 - Unexpected command execution or unsafe handling of window titles, text inputs, or file paths.
-- Bypassing expected local boundaries when running the plugin.
+- Bypassing expected local boundaries when running the server.
 
-Note that Desktop Ghost operates under the same Windows user permissions as the process running Antigravity. It does not elevate privileges, and limitations caused by Windows security boundaries (such as UIPI blocking input to elevated/administrator windows) are expected behavior rather than vulnerabilities.
+Note that Desktop Ghost operates under the same Windows user permissions as the process running your AI agent (such as Antigravity, Claude, Cursor, or another MCP client). It does not elevate privileges, and limitations caused by Windows security boundaries (such as UIPI blocking input to elevated/administrator windows) are expected behavior rather than vulnerabilities.
