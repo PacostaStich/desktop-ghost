@@ -40,6 +40,10 @@
 
 Di solito, quando un assistente AI vuole premere un pulsante in un'app del computer, deve prendere il controllo del mouse e della tastiera. **Desktop Ghost** evita tutto questo: lavora in modo discreto dietro le quinte, così puoi continuare a usare il PC normalmente.
 
+<p align="center">
+  <img src="assets/how-it-works-it.jpg" alt="Come funziona Desktop Ghost: la tua app attiva resta intoccata mentre l'agente AI vede e controlla un'app coperta in background" width="840" />
+</p>
+
 - **Vede qualsiasi finestra, anche se è coperta**: fa uno screenshot di un'app precisa senza portarla in primo piano.
 - **Clicca, scorre e scrive in background**: preme pulsanti, riempie campi di testo, scorre le pagine e preme tasti direttamente nell'app scelta senza muovere il tuo cursore.
 - **Non scrive sopra di te**: di default, se stai già scrivendo nello stesso identico campo di testo, l'assistente si ferma subito per non mescolare il suo testo con il tuo.
@@ -52,10 +56,9 @@ Di solito, quando un assistente AI vuole premere un pulsante in un'app del compu
 
 In un test su Windows 11 con una finestra grande (`1936×1096`), le ottimizzazioni di Desktop Ghost hanno reso molto più rapide le operazioni principali:
 
-| Operazione | Prima | Dopo | Miglioramento |
-| :--- | ---: | ---: | :--- |
-| Cattura di una finestra | `112 ms` | `76 ms` | **~32% più veloce** |
-| Lettura di pulsanti e campi (dopo l'avvio) | `517 ms` | **`17 ms`** | **~30× più veloce** |
+<p align="center">
+  <img src="assets/benchmarks-it.jpg" alt="Confronto velocità di Desktop Ghost: cattura di una finestra da 112 ms a 76 ms (~32% più veloce), lettura di pulsanti e campi dopo l'avvio da 517 ms a 17 ms (~30x più veloce)" width="840" />
+</p>
 
 ## Avviso importante di sicurezza
 

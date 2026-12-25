@@ -39,6 +39,10 @@
 
 Normally, if an AI assistant wants to click a button in a desktop app, it has to take over your mouse and keyboard. **Desktop Ghost** avoids that: it works quietly behind the scenes so you can keep working on something else at the same time.
 
+<p align="center">
+  <img src="assets/how-it-works.jpg" alt="How Desktop Ghost works: your active app stays untouched while the AI agent sees and controls a covered app in the background" width="840" />
+</p>
+
 - **See any window, even if it is covered**: take a screenshot of a specific app window without bringing it to the front.
 - **Click, scroll, and type in the background**: press buttons, fill in text boxes, scroll pages, and send keyboard shortcuts directly to the target app without moving your real cursor.
 - **Avoids typing over you**: by default, if you are already typing in the exact same text field, the assistant pauses immediately instead of mixing its text with yours.
@@ -51,10 +55,9 @@ Normally, if an AI assistant wants to click a button in a desktop app, it has to
 
 In a test on Windows 11 with a large window (`1936×1096`), optimizing how Desktop Ghost works made common actions noticeably faster:
 
-| Action | Before | After | Improvement |
-| :--- | ---: | ---: | :--- |
-| Capture a window | `112 ms` | `76 ms` | **~32% faster** |
-| Read window buttons & fields (after startup) | `517 ms` | **`17 ms`** | **~30× faster** |
+<p align="center">
+  <img src="assets/benchmarks.jpg" alt="Desktop Ghost speed comparison: capture a window 112 ms to 76 ms (~32% faster), read window buttons and fields after startup 517 ms to 17 ms (~30x faster)" width="840" />
+</p>
 
 ## Important Safety Warning
 
